@@ -35,23 +35,23 @@ export default function About() {
     >
       {/* Folder tab slides in from left */}
       <motion.div
-        className="w-full px-32"
+        className="w-full px-6 sm:px-12 lg:px-32"
         initial={{ opacity: 0, y: 80 }}
         animate={{ opacity: isInView ? 1 : 0, y: isInView ? 0 : 80 }}
         transition={{ duration: 0.7, ease: "easeOut", delay: 0.2 }}
       >
         <div className="flex gap-4 mb-0">
           <div
-            className="w-[500px] h-[100px] bg-[#D9D9D9] rounded-t-[10px]"
+            className="flex h-16 w-72 items-center rounded-t-xl bg-[#BFCBE3] px-6 sm:w-96"
             style={{
               clipPath: "polygon(0 0, 90% 0, 100% 100%, 0 100%)",
               boxShadow: "6px 4px 4px rgba(0, 0, 0, 0.25)",
             }}
           >
-            <div className="flex flex-col justify-center items-center h-full gap-2">
-              <div className="w-60 h-0.5 bg-[#C6C6C6]" />
-              <div className="w-60 h-0.5 bg-[#C6C6C6]" />
-              <div className="w-60 h-0.5 bg-[#C6C6C6]" />
+            <div className="flex h-full items-center">
+              <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-black/60">
+                Profile / 01
+              </span>
             </div>
           </div>
         </div>
@@ -59,13 +59,13 @@ export default function About() {
 
       {/* Main card slides up */}
       <motion.div
-        className="bg-[#D9D9D9]/85 w-full py-12 rounded-[10pt] -mt-px"
+        className="w-full rounded-[10pt] border-t border-white/60 bg-[#BFCBE3]/90 py-8 shadow-[0_12px_40px_rgba(23,23,23,0.08)] -mt-px sm:py-12"
         initial={{ opacity: 0, y: 80 }}
         animate={{ opacity: isInView ? 1 : 0, y: isInView ? 0 : 80 }}
         transition={{ duration: 0.7, ease: "easeOut", delay: 0.2 }}
       >
-        <div className="w-full px-30 py-15">
-          <div className="bg-[#D9D9D9]/80 rounded-bl-[70px] rounded-tr-[70px] border-[1.7px] border-black p-12 relative min-h-[700px]">
+        <div className="w-full px-5 py-8 sm:px-10 lg:px-30 lg:py-15">
+          <div className="relative min-h-[700px] rounded-2xl border border-black/15 bg-[#E7EAF1]/75 p-6 shadow-sm backdrop-blur-sm sm:rounded-bl-[70px] sm:rounded-tr-[70px] sm:p-12">
             {/* Title drops in */}
             <motion.h1
               className="font-bold mb-12"
@@ -79,14 +79,14 @@ export default function About() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               {/* Text slides in from left */}
               <motion.div
-                className="space-y-6 max-w-[500px]"
+                className="max-w-[500px] space-y-6 tracking-normal"
                 initial={{ opacity: 0, x: -50 }}
                 animate={{ opacity: isInView ? 1 : 0, x: isInView ? 0 : -50 }}
                 transition={{ duration: 0.6, delay: 0.5 }}
               >
                 <p className="text-[#0000FF] text-xl">Hello friend!</p>
                 <p className="leading-relaxed text-justify">
-                  Based in Ottawa, I'm currently studying{" "}
+                  Based in Ottawa, I&apos;m currently studying{" "}
                   <span className="text-[#0000FF] font-semibold">
                     Software Engineering
                   </span>{" "}
@@ -97,9 +97,9 @@ export default function About() {
                   <span className="text-[#0000FF] font-semibold">
                     journalling
                   </span>{" "}
-                  is my creative outlet that has shaped the way I think. I'm
+                  is my creative outlet that has shaped the way I think. I&apos;m
                   always on the hunt for hidden stationery gems, ask me for recs
-                  if you're cool 🫡
+                  if you&apos;re cool 🫡
                 </p>
               </motion.div>
 
@@ -127,7 +127,7 @@ export default function About() {
                 </div>
 
                 <p className="text-base text-justify max-w-md">
-                  Fun fact: I'm on the UOttawa Varsity fencing team! I love
+                  Fun fact: I&apos;m on the UOttawa Varsity fencing team! I love
                   lovee to fill my free time with physical activity.
                 </p>
               </motion.div>

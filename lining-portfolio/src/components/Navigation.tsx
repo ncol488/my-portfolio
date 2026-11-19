@@ -34,7 +34,7 @@ export default function Navigation() {
   }, []);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-sm border-b border-gray-200">
+    <nav className="fixed left-0 right-0 top-0 z-50 border-b border-black/10 bg-[#e7e7e7]/75 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
         {/* Logo */}
         <a href="#home" className="flex items-center">
@@ -60,8 +60,10 @@ export default function Navigation() {
               <a
                 key={link.href}
                 href={link.href}
-                className={`transition font-semibold ${
-                  isActive ? "text-blue-700" : "hover:text-blue-700"
+                className={`rounded-full px-4 py-2 font-mono text-xs tracking-[0.12em] transition ${
+                  isActive
+                    ? "bg-[#BFCBE3] text-black"
+                    : "text-black/65 hover:bg-white/60 hover:text-blue-700"
                 }`}
               >
                 {link.label}

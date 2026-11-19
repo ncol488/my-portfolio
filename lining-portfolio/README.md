@@ -10,7 +10,8 @@ The site presents an introduction, personal profile, selected projects, and cont
 - Fixed section navigation with active-section highlighting
 - Animated hero, about, and project sections
 - A continuous interactive WebGL shader background with motion-aware rendering
-- Interactive project folder and carousel
+- Keyboard-accessible project tabs with project-specific folder colors
+- WebGL screenshot dissolves and cursor ripple effects
 - Custom illustrations and profile artwork
 - Contact section with email link
 
