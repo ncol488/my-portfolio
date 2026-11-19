@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
+import { assetPath } from "@/lib/asset-path";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   title: "Lining Ao | Software Engineering",
   description: "3rd Year Software Engineering Student at uOttawa",
   icons: {
-    icon: "/icon.svg",
+    icon: assetPath("/icon.svg"),
   },
 };
 

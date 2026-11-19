@@ -8,6 +8,7 @@ import {
   useInView,
 } from "framer-motion";
 import { useRef } from "react";
+import { assetPath } from "@/lib/asset-path";
 
 export default function About() {
   const ref = useRef(null);
@@ -119,7 +120,7 @@ export default function About() {
 
                 <div className="relative w-70 h-110 rounded-full overflow-hidden border-[1.7px] border-black">
                   <Image
-                    src="/AboutMeProfilePhoto.png"
+                    src={assetPath("/AboutMeProfilePhoto.png")}
                     alt="Profile photo"
                     fill
                     className="object-cover"

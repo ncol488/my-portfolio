@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { assetPath } from "@/lib/asset-path";
 
 export default function Contact() {
   return (
@@ -24,7 +25,12 @@ export default function Contact() {
           </div>
           <div className="flex flex-col items-center gap-8 md:flex-row md:justify-between">
             <div className="relative h-48 w-48 shrink-0 sm:h-56 sm:w-56">
-              <Image src="/mascot.svg" alt="Mascot" fill className="object-contain" />
+              <Image
+                src={assetPath("/mascot.svg")}
+                alt="Mascot"
+                fill
+                className="object-contain"
+              />
             </div>
             <div className="w-full rounded-xl border border-black/10 bg-white/45 p-6 text-center md:max-w-xl md:p-8 md:text-right">
               <a

@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useState, useEffect } from "react";
+import { assetPath } from "@/lib/asset-path";
 
 const navLinks = [
   { label: "HOME", href: "#home" },
@@ -39,7 +40,7 @@ export default function Navigation() {
         {/* Logo */}
         <a href="#home" className="flex items-center">
           <Image
-            src="/logo-cat.svg"
+            src={assetPath("/logo-cat.svg")}
             alt="Logo"
             width={80}
             height={80}

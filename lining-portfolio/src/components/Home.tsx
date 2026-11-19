@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { assetPath } from "@/lib/asset-path";
 
 export default function Home() {
   return (
@@ -45,7 +46,7 @@ export default function Home() {
         <div className="relative flex justify-center">
           <div className="absolute -top-8 lg:-top-16 right-4 lg:right-8">
             <Image
-              src="/hero-star.svg"
+              src={assetPath("/hero-star.svg")}
               alt=""
               width={200}
               height={200}
@@ -61,7 +62,7 @@ export default function Home() {
 
           <div className="relative w-80 h-80 sm:w-96 sm:h-96 lg:w-[600px] lg:h-[600px] flex items-center justify-center">
             <Image
-              src="/hero-cat.svg"
+              src={assetPath("/hero-cat.svg")}
               alt="Hand-drawn cat illustration waving"
               width={600}
               height={600}

@@ -3,6 +3,7 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import ShaderGallery from "@/components/ShaderGallery";
+import { assetPath } from "@/lib/asset-path";
 
 type Project = {
   name: string;
@@ -20,7 +21,7 @@ const projects: Project[] = [
     name: "Matcha Mart",
     description:
       "A matcha e-commerce app for browsing and purchasing matcha products. Built with a clean, modern interface for a seamless shopping experience.",
-    image: "/matcha-mart.png",
+    image: assetPath("/matcha-mart.png"),
     stack: ["React", "E-Commerce"],
     url: "https://matcha-mart.netlify.app/",
   },
@@ -28,7 +29,7 @@ const projects: Project[] = [
     name: "The Fading Tail",
     description:
       "A browser-based game following the journey of a cat. Built entirely in vanilla JavaScript with custom game logic and interactive storytelling.",
-    image: "/FadingTail.png",
+    image: assetPath("/FadingTail.png"),
     stack: ["JavaScript", "Browser Game"],
     url: "https://the-fading-tail.netlify.app/",
   },
@@ -36,7 +37,7 @@ const projects: Project[] = [
     name: "EduTrends",
     description:
       "A dashboard exploring trends in average tuition fees across Canadian undergraduate university programs from 2020 to 2024. Filter by year, field of study, and compare across institutions.",
-    image: "/dashboard.png",
+    image: assetPath("/dashboard.png"),
     stack: ["React", "Data", "Dashboard"],
     url: "https://edutrends.netlify.app/",
   },
