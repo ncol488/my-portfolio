@@ -13,9 +13,10 @@ export const metadata: Metadata = {
   title: "Lining Ao | Software Engineering",
   description: "3rd Year Software Engineering Student at uOttawa",
   icons: {
-    icon: "/icon.png",
+    icon: "/icon.svg",
   },
 };
+
 export default function RootLayout({
   children,
 }: Readonly<{
