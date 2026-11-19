@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lining Ao — Portfolio
+
+A personal portfolio website for Lining Ao (Nicole), a third-year Software Engineering student at the University of Ottawa.
+
+The site presents an introduction, personal profile, selected projects, and contact information in a playful, stationery-inspired visual style.
+
+## Features
+
+- Responsive single-page portfolio layout
+- Fixed section navigation with active-section highlighting
+- Animated hero, about, and project sections
+- A continuous interactive WebGL shader background with motion-aware rendering
+- Interactive project folder and carousel
+- Custom illustrations and profile artwork
+- Contact section with email link
+
+## Featured Projects
+
+- **Matcha Mart** — A modern matcha e-commerce interface built with React.
+- **The Fading Tail** — A browser-based cat game built with vanilla JavaScript.
+- **EduTrends** — A React dashboard for exploring Canadian undergraduate tuition trends from 2020–2024.
+
+## Tech Stack
+
+- [Next.js 16](https://nextjs.org/) with the App Router
+- [React 19](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- [Framer Motion](https://www.framer.com/motion/)
+- [React Scroll](https://github.com/fisshy/react-scroll)
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 20 or later
+- npm
+
+### Installation
+
+```bash
+npm install
+```
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+### Lint
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```text
+src/
+├── app/
+│   ├── layout.tsx       # Root layout and metadata
+│   ├── page.tsx         # Main page composition
+│   └── globals.css      # Global styles
+└── components/
+    ├── Home.tsx         # Hero section
+    ├── About.tsx        # About section
+    ├── Projects.tsx     # Featured project carousel
+    ├── Contact.tsx      # Contact section
+    ├── Navigation.tsx   # Fixed navigation
+    └── Footer.tsx       # Footer
+public/
+└──                     # Images and SVG artwork
+```
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This Next.js application can be deployed directly to Vercel or any platform that supports Next.js applications.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build
+npm start
+```
+
+## Contact
+
+Email: [nicolea25418@gmail.com](mailto:nicolea25418@gmail.com)

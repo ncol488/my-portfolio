@@ -117,8 +117,9 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="min-h-screen bg-[#e7e7e7] py-20 px-4 md:px-12"
+      className="relative z-10 min-h-screen bg-transparent py-20 px-4 md:px-12"
     >
+      <div>
       <h1 style={{ fontSize: "clamp(2rem, 8vw, 3.75rem)" }}>PROJECTS</h1>
       <div className="hidden md:block relative h-[640px]">
         {projects.map((project) => {
@@ -366,6 +367,7 @@ export default function Projects() {
         >
           {activeIndex + 1} / {total}
         </span>
+      </div>
       </div>
     </section>
   );

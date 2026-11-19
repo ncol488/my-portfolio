@@ -28,7 +28,7 @@ export default function About() {
     <motion.section
       ref={ref}
       id="about"
-      className="min-h-screen flex flex-col justify-center py-20 bg-[#e7e7e7]"
+      className="relative z-10 min-h-screen flex flex-col justify-center py-20 bg-transparent"
       initial={{ opacity: 0 }}
       animate={{ opacity: isInView ? 1 : 0 }}
       transition={{ duration: 0.8 }}
@@ -59,13 +59,13 @@ export default function About() {
 
       {/* Main card slides up */}
       <motion.div
-        className="bg-[#D9D9D9] w-full py-12 rounded-[10pt] -mt-px"
+        className="bg-[#D9D9D9]/85 w-full py-12 rounded-[10pt] -mt-px"
         initial={{ opacity: 0, y: 80 }}
         animate={{ opacity: isInView ? 1 : 0, y: isInView ? 0 : 80 }}
         transition={{ duration: 0.7, ease: "easeOut", delay: 0.2 }}
       >
         <div className="w-full px-30 py-15">
-          <div className="bg-[#D9D9D9] rounded-bl-[70px] rounded-tr-[70px] border-[1.7px] border-black p-12 relative min-h-[700px]">
+          <div className="bg-[#D9D9D9]/80 rounded-bl-[70px] rounded-tr-[70px] border-[1.7px] border-black p-12 relative min-h-[700px]">
             {/* Title drops in */}
             <motion.h1
               className="font-bold mb-12"

@@ -5,14 +5,14 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="min-h-screen bg-[#e7e7e7] flex justify-center px-6 md:px-12 py-20"
+      className="relative z-10 min-h-screen bg-transparent flex justify-center px-6 md:px-12 py-20"
     >
       <div className="relative w-full max-w-4xl">
         {/* Envelope flap cutout */}
         <div
           className="relative mx-auto w-full h-[60px] md:h-[120px]"
           style={{
-            backgroundColor: "#e7e7e7",
+            backgroundColor: "transparent",
             // Adjusted clipPath for better mobile slope
             clipPath:
               "polygon(0 0, 35% 0, 50% 100%, 65% 0, 100% 0, 100% 100%, 0 100%)",

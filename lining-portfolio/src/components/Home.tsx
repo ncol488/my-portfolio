@@ -6,9 +6,9 @@ export default function Home() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center bg-portfolio-gray px-6 pt-20 overflow-hidden"
+      className="relative z-10 min-h-screen flex items-center justify-center bg-transparent px-6 pt-20 overflow-hidden"
     >
-      <div className="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div className="relative max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <div className="relative">
           {/* Stars fade in */}
           <motion.div
