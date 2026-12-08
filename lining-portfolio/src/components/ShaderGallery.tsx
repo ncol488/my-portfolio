@@ -241,7 +241,10 @@ export default function ShaderGallery({
           loaded[index] = true;
           wake();
         };
-        image.onerror = () => console.error(`Unable to load gallery image: ${src}`);
+        image.onerror = () => {
+          console.error(`Unable to load gallery image: ${src}`);
+          setFallback(true);
+        };
         image.src = src;
         return image;
       });

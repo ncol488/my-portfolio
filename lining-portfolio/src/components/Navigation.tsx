@@ -1,83 +1,127 @@
 "use client";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { assetPath } from "@/lib/asset-path";
 
 const navLinks = [
-  { label: "HOME", href: "#home" },
-  { label: "ABOUT ME", href: "#about" },
-  { label: "PROJECTS", href: "#projects" },
-  { label: "CONTACT", href: "#contact" },
+  { number: "1.0", label: "About", href: "/", background: "bg-page-blue" },
+  {
+    number: "2.0",
+    label: "Projects",
+    href: "/projects",
+    background: "bg-page-cream",
+  },
+  {
+    number: "3.0",
+    label: "Gallery",
+    href: "/gallery",
+    background: "bg-page-light",
+  },
+  {
+    number: "4.0",
+    label: "Resume",
+    href: "/resume",
+    background: "bg-page-moss",
+  },
+  {
+    number: "5.0",
+    label: "Contact",
+    href: "/contact",
+    background: "bg-page-grey",
+  },
 ];
 
 export default function Navigation() {
-  const [activeSection, setActiveSection] = useState("home");
+  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  useEffect(() => {
-    const sections = navLinks.map((link) => document.querySelector(link.href));
+  // usePathname may include a trailing slash on exported pages
+  const current = pathname.replace(/\/$/, "") || "/";
+  const activeLink =
+    navLinks.find((link) => link.href === current) ?? navLinks[0];
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { threshold: 0.4 },
-    );
-
-    sections.forEach((section) => {
-      if (section) observer.observe(section);
-    });
-
-    return () => observer.disconnect();
-  }, []);
+  // Same look as a page header: small number, plain heading text
+  const linkClass = (href: string) =>
+    `font-heading text-lg font-medium tracking-[-0.02em] transition-colors ${
+      href === activeLink.href
+        ? "text-black underline decoration-1 underline-offset-4"
+        : "text-black/55 hover:text-black"
+    }`;
 
   return (
-    <nav className="fixed left-0 right-0 top-0 z-50 border-b border-black/10 bg-[#e7e7e7]/75 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-        {/* Logo */}
-        <a href="#home" className="flex items-center">
-          <Image
-            src={assetPath("/logo-cat.svg")}
-            alt="Logo"
-            width={80}
-            height={80}
-            className="w-16 h-16"
-          />
-        </a>
-        <div
-          className="hidden md:flex gap-8 items-center"
-          style={{
-            letterSpacing: "-0.09em",
-            fontSize: "1.2rem",
-            fontWeight: "100",
-          }}
-        >
-          {navLinks.map((link) => {
-            const isActive = activeSection === link.href.replace("#", "");
-            return (
-              <a
+    // Takes the current page's colour so the bar and page read as one
+    <nav className={`relative z-50 h-16 ${activeLink.background}`}>
+      {/* Header-style bar: hairline above and below, label column + links */}
+      <div className="mx-auto h-16 max-w-6xl px-5 md:px-8">
+        <div className="grid h-full grid-cols-[1fr_auto] items-center gap-x-4 border-y border-rule md:grid-cols-[1fr_4fr] md:gap-x-6">
+          <Link
+            href="/"
+            className="flex w-fit items-center"
+            aria-label="Lining Ao, home"
+          >
+            <Image
+              src={assetPath("/logo-cat.svg")}
+              alt=""
+              width={80}
+              height={80}
+              priority
+              className="h-12 w-12"
+            />
+          </Link>
+
+          <div className="hidden items-baseline gap-8 md:flex">
+            {navLinks.map((link) => (
+              <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-full px-4 py-2 font-mono text-xs tracking-[0.12em] transition ${
-                  isActive
-                    ? "bg-[#BFCBE3] text-black"
-                    : "text-black/65 hover:bg-white/60 hover:text-blue-700"
-                }`}
+                aria-current={
+                  link.href === activeLink.href ? "page" : undefined
+                }
+                className={linkClass(link.href)}
               >
+                <span className="label mr-2 font-normal text-black/50">
+                  {link.number}
+                </span>
                 {link.label}
-              </a>
-            );
-          })}
-        </div>
+              </Link>
+            ))}
+          </div>
 
-        {/* Mobile menu button */}
-        <button className="md:hidden">
-          <span className="text-2xl">☰</span>
-        </button>
+          <button
+            type="button"
+            className="label justify-self-end border border-black px-3 py-1.5 md:hidden"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? "Close" : "Menu"}
+          </button>
+        </div>
       </div>
+
+      {menuOpen && (
+        <div
+          id="mobile-menu"
+          className={`absolute left-0 right-0 top-16 flex flex-col border-b border-rule px-5 py-2 md:hidden ${activeLink.background}`}
+        >
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={link.href === activeLink.href ? "page" : undefined}
+              onClick={() => setMenuOpen(false)}
+              className={`py-2 ${linkClass(link.href)}`}
+            >
+              <span className="label mr-2 font-normal text-black/50">
+                {link.number}
+              </span>
+              {link.label}
+            </Link>
+          ))}
+        </div>
+      )}
     </nav>
   );
 }

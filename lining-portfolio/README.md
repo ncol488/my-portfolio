@@ -95,3 +95,14 @@ npm start
 ## Contact
 
 Email: [nicolea25418@gmail.com](mailto:nicolea25418@gmail.com)
+
+## Updating the Resume and Gallery
+
+The resume and photo gallery are managed with a local admin page that only runs on your own computer. It is never deployed.
+
+1. Run `npm run admin` and open http://127.0.0.1:4321
+2. Upload a PDF resume, or add, caption, reorder and delete photos.
+   Files are saved to `public/resume/`, `public/gallery/` and `src/content/gallery.json`.
+3. Publish with `npm run deploy` (it builds the site first).
+
+The admin listens on `127.0.0.1` only and rejects requests from other hosts or without its admin header.

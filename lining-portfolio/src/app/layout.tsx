@@ -1,18 +1,23 @@
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import { Average_Sans, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import { assetPath } from "@/lib/asset-path";
 
-const archivo = Archivo({
+const averageSans = Average_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-archivo",
+  weight: "400",
+  variable: "--font-average-sans",
+});
+
+const hanken = Hanken_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-hanken",
 });
 
 export const metadata: Metadata = {
   title: "Lining Ao | Software Engineering",
-  description: "3rd Year Software Engineering Student at uOttawa",
+  description: "4th Year Software Engineering Student at uOttawa",
   icons: {
     icon: assetPath("/icon.svg"),
   },
@@ -25,7 +30,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={archivo.variable}>
+      <body className={`${averageSans.variable} ${hanken.variable}`}>
         <Navigation />
         {children}
       </body>
