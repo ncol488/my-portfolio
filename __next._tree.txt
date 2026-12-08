@@ -1,4 +1,4 @@
-:HL["/my-portfolio/_next/static/chunks/43e8b5826150c62a.css","style"]
+:HL["/my-portfolio/_next/static/chunks/1b54dbd8d7adf912.css","style"]
 :HL["/my-portfolio/_next/static/media/0c7e3a3ab7a3ffaa-s.p.de9223eb.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/my-portfolio/_next/static/media/c47649aa31f9e140-s.p.7e59dfd6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-0:{"buildId":"IL0oa7A16hgQdrTlvuokQ","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
+0:{"buildId":"iWT0z0iJLWEIGe48UXQw5","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
